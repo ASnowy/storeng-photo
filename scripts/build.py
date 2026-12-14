@@ -73,6 +73,7 @@ SITE = {
         ("Photos", "/"),
         ("Om meg", "/about/"),
         ("Contact", "/contact/"),
+        ("storeng.eu ↗", "https://www.storeng.eu/"),   # forsiden med vær og tog (repo storeng-www)
     ],
     "goatcounter": "storeng-photo",   # ← bytt ut med din GoatCounter site-kode
 }
@@ -305,7 +306,8 @@ def write_resized(src: Path, dst: Path, max_dim: int) -> tuple[int, int]:
 # ---------- HTML-rendering ----------
 def render_layout(title: str, body: str, *, active: str = "/") -> str:
     nav_items = "".join(
-        f'<a class="{"active" if href == active else ""}" href="{BASE_URL}{href}">{html.escape(label)}</a>'
+        f'<a href="{href}">{html.escape(label)}</a>' if href.startswith("http")   # lenke ut av fotosiden
+        else f'<a class="{"active" if href == active else ""}" href="{BASE_URL}{href}">{html.escape(label)}</a>'
         for label, href in SITE["nav"]
     )
     return f"""<!doctype html>
