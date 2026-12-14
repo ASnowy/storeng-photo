@@ -109,6 +109,8 @@ Mapper sorteres alfabetisk. Bruk prefikser hvis du vil styre rekkefølgen: `01-f
 ## Tilpasninger
 
 - **Tittel, taglinje, navigasjon:** `SITE`-blokka øverst i `scripts/build.py`.
+  Menypunkter som begynner med `http` blir vanlige lenker ut av siden – brukes for **storeng.eu ↗**, som går til forsiden [www.storeng.eu](https://www.storeng.eu) (repo `storeng-www`).
+- **Felles stil med www:** `storeng-www` bruker en kopi av `site_template/assets/style.css`. Endres temaet her, bør kopien der oppdateres også.
 - **Tema (farger, font, bakgrunn):** `site_template/assets/style.css`. CSS-variablene øverst (`--bg-base`, `--accent` osv.) styrer mørkhet og toning.
 - **About- og contact-tekst:** rediger HTML-fragmentene i `site_template/pages/`.
 
